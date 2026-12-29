@@ -1,0 +1,9 @@
+[
+ {"company":"Fieldnote Demo","tier":1,"title":"Marketing Engineer","location":"Chicago, IL","body":"US base pay: $175K+ and equity. Python, SQL and lifecycle automation. Visa sponsorship is available for this role.","url":"https://example.org/jobs/1"},
+ {"company":"Fieldnote Demo","tier":3,"title":"Marketing Engineer","location":"Chicago, IL","body":"Duplicate syndicated posting","url":"https://example.org/jobs/1?ref=feed"},
+ {"company":"Signal Demo","tier":2,"title":"GTM Engineer","location":"Remote, USA","body":"$210K OTE plus equity. Build API integrations for our CRM. We cannot sponsor visas.","url":"https://example.org/jobs/2"},
+ {"company":"Garden Demo","tier":3,"title":"Software Engineer, Growth","location":"San Francisco, CA","body":"US base salary: $130K – $190K, plus stock options. Growth experiments with SQL.","url":"https://example.org/jobs/3"},
+ {"company":"Wave Demo","tier":3,"title":"Growth Engineer","location":"New York, NY","body":"US base salary: $190K – $220K plus equity. Submit a required Loom introduction with your application.","url":"https://example.org/jobs/4"},
+ {"company":"River Demo","tier":2,"title":"Marketing Engineer","location":"London, UK","body":"Build automation for the marketing team.","url":"https://example.org/jobs/5"},
+ {"company":"Watch Demo","tier":1,"title":"Account Executive","location":"Chicago, IL","body":"Sales","url":"https://example.org/jobs/6"}
+]

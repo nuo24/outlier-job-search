@@ -1,0 +1,5 @@
+[
+ {"company":"Profound","kind":"a","slug":"Profound","priority":true},
+ {"company":"Clay","kind":"a","slug":"claylabs","ai":true},
+ {"company":"Stripe","kind":"g","slug":"stripe"}
+]

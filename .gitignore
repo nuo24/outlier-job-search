@@ -1,0 +1,12 @@
+private/
+.env*
+__pycache__/
+*.py[cod]
+*.pdf
+*.csv
+*.sqlite*
+*.zip
+.DS_Store
+.venv/
+.ruff_cache/
+node_modules/

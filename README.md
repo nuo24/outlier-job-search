@@ -1,6 +1,14 @@
 # OUTLIER
 
-**Which openings deserve a closer look?** OUTLIER reads public job boards, merges duplicate listings and shows what still needs verification before someone applies. This repository contains the portable screening engine and a reproducible demo.
+**Which openings deserve a closer look?** OUTLIER reads public job boards, merges duplicate listings and shows what still needs verification before someone applies. Open this folder in Codex to search public boards, review matches and track direct Ashby applications with a private local ledger.
+
+## Start in Codex
+
+Download the source, open the extracted project folder in Codex and ask it to follow [AGENTS.md](AGENTS.md). Try this first.
+
+> Run the offline checks, then search the sample boards. Show me GTM, marketing and growth engineering roles first and forward-deployed positions second. Prioritize Ashby. Show me the evidence and gaps before sharing anything.
+
+For your own search, copy boards.json into private/ and edit that copy. Ask Codex to tailor your résumé from your own verified examples. You can use the local tracker without a cloud account. A browser-capable assistant or a person operates the actual forms. Each user supplies their own personal details, permissions, storage and schedule.
 
 ## Run it in one minute
 
@@ -27,9 +35,17 @@ Open `private/demo.html` in a browser. The demo starts with seven fictional reco
 python3 outlier.py --live boards.json
 ```
 
-This sends read-only requests to public job boards. Open `private/live.html` for results and coverage. The CLI exits with an error for incomplete coverage. A failed feed cannot establish that a company has no openings.
+This sends read-only requests to public job boards. Use `--minimum 80000` to change the annual USD base floor. The default is $150,000. Open `private/live.html` for results and coverage. The CLI exits with an error for incomplete coverage. A failed feed cannot establish that a company has no openings.
 
 Each entry in [boards.json](boards.json) specifies an employer and board identifier. Use kind `a` for Ashby, `g` for Greenhouse and `l` for Lever. Set `priority` for a tracked employer. Among the remaining boards, active AI employers are identified using explicit seeds and job text. Other employers fall into the nationwide discovery tier. Check employer identity independently.
+
+If every board fails, check the errors in the report. On macOS compare the Python interpreter in your shell with the one used by your scheduled search. Use a Python installation with a working certificate store and keep HTTPS verification enabled.
+
+## Track a direct application
+
+Run `python3 applications.py status` to inspect the local ledger. Read [the packet format](AGENTS.md) before reserving a submission. After a live check and authorization, record the verified packet, exact PDF and answers before clicking Submit. Count success only after a receipt. Unresolved attempts reserve capacity on the original Eastern date. The default limit is one and the maximum is 50. Use a consistent limit across runs. The ledger is local to this installation.
+
+Use `python3 applications.py export URL` to recover an application for interview prep. Replace URL with the direct Ashby job link. The private folder holds plaintext personal data and must stay out of version control.
 
 ## What I built
 

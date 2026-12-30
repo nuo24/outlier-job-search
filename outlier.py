@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import subprocess
 from urllib.parse import urlsplit
-from engine import evaluate
+from engine import evaluate, answers
 from feeds import scan
 from limits import identity
 from ranking import normalize_title, priority, tiers
@@ -87,7 +87,13 @@ def shortlist(rows, summaries):
             row["state"] = "Check recording requirement"
         result.append(row)
     return sorted(
-        result, key=lambda r: (r["state"] != "Check fit", r["tier"], -r["priority"])
+        result, key=lambda r: (
+            r["state"] != "Check fit",
+            r["role"] == "Forward Deployed",
+            urlsplit(r["url"]).hostname != "jobs.ashbyhq.com",
+            r["tier"],
+            -r["priority"],
+        )
     )
 
 
@@ -108,7 +114,7 @@ def render(rows, label, boards):
     )
     for b in boards:
         out.append(
-            f"<div>{escape(b['company'])} · {escape(b['state'])} · {b['count']} listings</div>"
+            f"<div>{escape(b['company'])} · {escape(b['state'])} · {b['count']} listings {escape(str(b.get('reason', '')))}</div>"
         )
     for r in rows:
         esc = lambda k: escape(str(r[k]))
@@ -134,7 +140,11 @@ def main():
     p.add_argument(
         "--peers", type=Path, help="Local JSON array of anonymized work summaries"
     )
+    p.add_argument("--minimum", type=int, default=150000, help="Annual minimum US base in dollars")
     a = p.parse_args()
+    if a.minimum < 1:
+        p.error("Minimum must be positive")
+    answers["min_base_usd"] = a.minimum
     summaries = json.loads(a.peers.read_text()) if a.peers else DEMO_PEERS
     if not isinstance(summaries, list) or not all(
         isinstance(s, str) for s in summaries

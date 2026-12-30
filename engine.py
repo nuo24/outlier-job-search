@@ -9,6 +9,8 @@ answers = {"min_base_usd": 150000}
 def pay(j):
     text = j["body"]
     lo, hi = j["low"], j["high"]
+    if re.search(r"(?i)offers commission", j["pay"]):
+        lo = hi = None
     if lo is None:
         for m in re.finditer(
             r"(?i)\$([1-9]\d{1,2})(?:,000|k)\s*(?:[-–—]|to)\s*\$?([1-9]\d{1,2})(?:,000|k)",
@@ -156,4 +158,6 @@ def evaluate(j, bench):
         j["state"] = "Adjacent"
     if not text:
         j["state"] = "Read posting"
+    if re.search(r"(?i)\b(forward[ -]deploy(?:ed|ment)|fde|fdse)\b", j["title"]):
+        j["role"] = "Forward Deployed"
     return j
